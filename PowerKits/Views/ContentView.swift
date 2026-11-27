@@ -7,11 +7,13 @@ struct ContentView: View {
     @State private var askingConsent = false
     @State private var confirmingDelete = false
     @State private var dropTargeted = false
+    @State private var exporting = false
+    @State private var exportDocument: CSVDocument?
 
     var body: some View {
         VStack(spacing: 0) {
             if let d = library.dataset {
-                DashboardView(dataset: d)
+                AnalyticsView(dataset: d)
             } else {
                 EmptyStateView(collect: { askingConsent = true }, importFile: { importing = true })
             }
@@ -38,6 +40,8 @@ struct ContentView: View {
                 library.collect(password: password)
             } cancel: { askingConsent = false }
         }
+        .fileExporter(isPresented: $exporting, document: exportDocument, contentType: .commaSeparatedText,
+                      defaultFilename: "PowerKits-iPhone-energy") { _ in exportDocument = nil }
         .confirmationDialog("Delete saved iPhone history?", isPresented: $confirmingDelete) {
             Button("Delete", role: .destructive) { library.deleteHistory() }
         } message: {
@@ -79,7 +83,14 @@ struct ContentView: View {
                 .disabled(library.activity.isBusy)
                 .help("Import a sysdiagnose .tar.gz or a .PLSQL file")
 
-            if library.dataset != nil {
+            if let d = library.dataset {
+                Button {
+                    let a = Analytics(dataset: d)
+                    exportDocument = CSVDocument(text: a.csv(EnergyQuery(dataset: d).hours(in: .all)))
+                    exporting = true
+                } label: { Label("Export CSV", systemImage: "square.and.arrow.up") }
+                    .help("Export hourly per-app energy as CSV")
+
                 Button(role: .destructive) { confirmingDelete = true } label: { Label("Delete History", systemImage: "trash") }
                     .disabled(library.activity.isBusy)
                     .help("Delete the saved iPhone history")
@@ -215,5 +226,20 @@ private struct ConsentSheet: View {
         }
         .padding(20)
         .frame(width: 480)
+    }
+}
+
+/// Hourly per-app energy for the CSV exporter.
+struct CSVDocument: FileDocument {
+    static var readableContentTypes: [UTType] { [.commaSeparatedText] }
+    let text: String
+
+    init(text: String) { self.text = text }
+    init(configuration: ReadConfiguration) throws {
+        text = String(decoding: configuration.file.regularFileContents ?? Data(), as: UTF8.self)
+    }
+
+    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+        FileWrapper(regularFileWithContents: Data(text.utf8))
     }
 }

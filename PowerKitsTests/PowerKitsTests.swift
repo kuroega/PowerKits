@@ -211,3 +211,112 @@ final class PromptEndToEndTests: XCTestCase {
         XCTAssertFalse(box.text.contains("s3cret"), "password must not be echoed into the log")
     }
 }
+
+final class AnalyticsTests: XCTestCase {
+    /// 14 days from a UTC midnight, 2 apps. App "A": 10 mWh on screen 09:00–17:00, background 2 mWh/h.
+    /// App "B": background 5 mWh/h, with a 200 mWh spike at 03:00 on day 10.
+    private func make(days: Int = 14) -> Analytics {
+        let first = (1_790_000_000 / 86_400) * 24   // UTC midnight, as an hour index
+        let hours = days * 24
+        var fg = [Float](repeating: 0, count: hours * 2), bg = fg, scr = fg
+        var screen = [Float](repeating: 0, count: hours)
+        for h in 0..<hours {
+            let hod = h % 24
+            if (9..<17).contains(hod) { fg[h * 2] = 10; scr[h * 2] = 30; screen[h] = 30 }
+            bg[h * 2] = 2
+            bg[h * 2 + 1] = (h == 10 * 24 + 3) ? 200 : 5
+        }
+        let d = ImportedDataset(collectedAt: Date(timeIntervalSince1970: TimeInterval(first + hours) * 3600), importedAt: .now,
+                                sourceName: "t", firstHourUTC: first, hourCount: hours, bundleIDs: ["A", "B"],
+                                foreground: fg, background: bg, appScreenMinutes: scr,
+                                screenMinutes: screen, coveredMinutes: .init(repeating: 60, count: hours))
+        var a = Analytics(dataset: d)
+        a.calendar.timeZone = TimeZone(identifier: "UTC")!
+        return a
+    }
+
+    func testSummaryAndPercentiles() {
+        let s = Analytics.summary([4, 1, 3, 2, 5])!
+        XCTAssertEqual(s.min, 1); XCTAssertEqual(s.max, 5); XCTAssertEqual(s.median, 3)
+        XCTAssertEqual(s.p25, 2); XCTAssertEqual(s.p75, 4); XCTAssertEqual(s.p90, 4.6, accuracy: 1e-9)
+        XCTAssertEqual(s.mean, 3); XCTAssertEqual(s.standardDeviation, 2.5.squareRoot(), accuracy: 1e-9)
+        XCTAssertNil(Analytics.summary([]))
+    }
+
+    func testMovingAverageAndLinearFit() {
+        XCTAssertEqual(Analytics.movingAverage([1, 2, 3, 4, 5], window: 3), [1, 1.5, 2, 3, 4])
+        let fit = Analytics.linearFit(xs: [0, 1, 2, 3], ys: [1, 3, 5, 7])!
+        XCTAssertEqual(fit.slope, 2, accuracy: 1e-9); XCTAssertEqual(fit.intercept, 1, accuracy: 1e-9); XCTAssertEqual(fit.r2, 1, accuracy: 1e-9)
+        XCTAssertNil(Analytics.linearFit(xs: [1, 1], ys: [2, 3]))
+    }
+
+    func testDaysProfileAndHeatmap() {
+        let a = make()
+        let days = a.days(0..<(14 * 24))
+        XCTAssertEqual(days.count, 14)
+        XCTAssertTrue(days.allSatisfy(\.isComplete))
+        XCTAssertEqual(days[0].foreground, 80)                 // 8 hours × 10
+        XCTAssertEqual(days[0].background, 24 * 7)             // 2 + 5 per hour
+        XCTAssertEqual(days[0].screenMinutes, 240)
+
+        let profile = a.hourProfile(0..<(14 * 24), app: a.index(of: "A"))
+        XCTAssertEqual(profile[10].foreground, 10); XCTAssertEqual(profile[3].foreground, 0)
+        XCTAssertEqual(profile[3].background, 2)
+
+        let grid = a.heatmap(0..<(14 * 24))
+        XCTAssertEqual(grid.count, 7); XCTAssertEqual(grid[0].count, 24)
+        XCTAssertEqual(grid[0][12]!, 17, accuracy: 1e-9)       // 10 + 2 + 5
+    }
+
+    func testPreviousPeriodAndMovers() {
+        let a = make()
+        XCTAssertEqual(a.previous(of: 168..<336), 0..<168)
+        XCTAssertNil(a.previous(of: 100..<336))
+        let movers = a.movers(current: 168..<336, previous: 0..<168)
+        // B's spike is on day 10 (current period): +195 mWh.
+        XCTAssertEqual(movers.first?.id, "B")
+        XCTAssertEqual(movers.first?.delta ?? 0, 195, accuracy: 1e-6)
+        XCTAssertEqual(movers.first(where: { $0.id == "A" })?.change ?? 1, 0, accuracy: 1e-9)
+    }
+
+    func testAnomalyDetectsSpikeOnly() {
+        let a = make()
+        let found = a.anomalies(in: 0..<(14 * 24), history: 0..<(14 * 24))
+        XCTAssertEqual(found.count, 1)
+        XCTAssertEqual(found[0].app, "B")
+        XCTAssertEqual(found[0].energy, 200); XCTAssertEqual(found[0].expected, 5)
+        XCTAssertEqual(found[0].peakRatio, 40, accuracy: 1e-9)
+        XCTAssertEqual(found[0].end.timeIntervalSince(found[0].start), 3600)
+    }
+
+    func testNightsAndOvernightApps() {
+        let a = make()
+        let nights = a.nights(0..<(14 * 24))
+        XCTAssertEqual(nights.count, 14)
+        XCTAssertEqual(nights[0].averagePower, 7, accuracy: 1e-9)
+        XCTAssertEqual(nights[10].averagePower, (7 * 5 + 202) / 6, accuracy: 1e-9)
+        XCTAssertEqual(nights[10].topApp, "B")
+        XCTAssertEqual(a.overnightApps(0..<(14 * 24)).first?.id, "B")
+    }
+
+    func testScreenModelRecoversIdleAndScreenCost() {
+        let a = make()
+        // Without the spike: screen-off hours draw 7 mW, 30-minute screen hours draw 17 → +20 mW per full screen hour.
+        let m = a.screenModel(0..<(10 * 24))!
+        XCTAssertEqual(m.idlePower, 7, accuracy: 1e-6)
+        XCTAssertEqual(m.screenOnExtra, 20, accuracy: 1e-6)
+        XCTAssertEqual(m.r2, 1, accuracy: 1e-9)
+    }
+
+    func testEfficiencyAndCSV() {
+        let a = make(days: 1)
+        let e = a.efficiency(app: 0, 0..<24)
+        XCTAssertEqual(e.onScreenPower ?? 0, 20, accuracy: 1e-9)    // 80 mWh over 4 screen hours
+        XCTAssertEqual(e.backgroundPower, 2, accuracy: 1e-9)
+        XCTAssertEqual(e.backgroundShare, 48.0 / 128.0, accuracy: 1e-9)
+        let lines = a.csv(0..<24).split(separator: "\n")
+        XCTAssertEqual(lines.first, "hour_start_utc,bundle_id,app,on_screen_mwh,background_mwh,screen_minutes")
+        XCTAssertEqual(lines.count, 1 + 48)                         // both apps every hour
+        XCTAssertTrue(lines[1].hasSuffix(",A,A,0.000,2.000,0.0"))
+    }
+}

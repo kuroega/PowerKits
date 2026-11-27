@@ -9,9 +9,9 @@ struct PowerKitsApp: App {
         Window("PowerKits", id: "main") {
             ContentView()
                 .environment(library)
-                .frame(minWidth: 820, minHeight: 600)
+                .frame(minWidth: 980, minHeight: 640)
         }
-        .defaultSize(width: 1040, height: 760)
+        .defaultSize(width: 1240, height: 820)
         .commands {
             CommandGroup(replacing: .newItem) {
                 Button("Import Sysdiagnose…") { NotificationCenter.default.post(name: .pkImport, object: nil) }
@@ -21,12 +21,25 @@ struct PowerKitsApp: App {
                     .disabled(library.selectedDevice == nil || library.activity.isBusy)
             }
         }
+
+        Settings { SettingsView() }
     }
 }
 
 /// Receives files opened from Finder ("Open With ▸ PowerKits", dropped on the Dock icon).
 final class AppDelegate: NSObject, NSApplicationDelegate {
     @MainActor let library = Library()
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        #if DEBUG
+        // Screenshots: -forceAppearance dark|light
+        switch UserDefaults.standard.string(forKey: "forceAppearance") {
+        case "dark": NSApp.appearance = NSAppearance(named: .darkAqua)
+        case "light": NSApp.appearance = NSAppearance(named: .aqua)
+        default: break
+        }
+        #endif
+    }
 
     func application(_ application: NSApplication, open urls: [URL]) {
         Task { @MainActor in
