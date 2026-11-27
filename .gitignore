@@ -1,0 +1,9 @@
+.DS_Store
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+.swiftpm/
+
+# Personal signing settings (see Config/Signing.xcconfig)
+Config/Local.xcconfig

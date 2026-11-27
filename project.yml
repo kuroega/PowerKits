@@ -1,0 +1,68 @@
+name: PowerKits
+options:
+  bundleIdPrefix: dev.powerkits
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/Signing.xcconfig
+  Release: Config/Signing.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "2.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  PowerKits:
+    type: application
+    platform: macOS
+    sources: [PowerKits]
+    info:
+      path: PowerKits/Info.plist
+      properties:
+        CFBundleDisplayName: PowerKits
+        LSApplicationCategoryType: public.app-category.utilities
+        # "Open With ▸ PowerKits" / drop on the Dock icon for sysdiagnose archives and power logs.
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Sysdiagnose Archive
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [org.gnu.gnu-zip-archive, org.gnu.gnu-zip-tar-archive, public.tar-archive]
+          - CFBundleTypeName: Power Log
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Owner
+            LSItemContentTypes: [dev.powerkits.plsql]
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: dev.powerkits.plsql
+            UTTypeDescription: iOS Power Log
+            UTTypeConformsTo: [public.data, public.database]
+            UTTypeTagSpecification:
+              public.filename-extension: [plsql, PLSQL]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.powerkits.mac
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        # Runs Xcode's devicectl to collect sysdiagnoses, which the App Sandbox doesn't allow.
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: YES
+  PowerKitsTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: PowerKitsTests
+    dependencies:
+      - target: PowerKits
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        BUNDLE_LOADER: $(TEST_HOST)
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/PowerKits.app/Contents/MacOS/PowerKits
+schemes:
+  PowerKits:
+    build:
+      targets:
+        PowerKits: all
+        PowerKitsTests: [test]
+    test:
+      targets: [PowerKitsTests]

@@ -1,0 +1,534 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02447D46C11D06C53BCC70EF /* SysdiagnoseImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71219A777A63C872AA483D7D /* SysdiagnoseImporter.swift */; };
+		131855C1F9AFD4E97303AAC3 /* PowerKitsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 591A7D3524578AF2F335D31C /* PowerKitsApp.swift */; };
+		339599161EB4D815545AC1FB /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0487F62498A4BC40AF0F3753 /* ContentView.swift */; };
+		36520E8E2EA4715D5BB655F5 /* powerlog_fixture.PLSQL in Resources */ = {isa = PBXBuildFile; fileRef = 32199548B31C8DF5CF414122 /* powerlog_fixture.PLSQL */; };
+		3B777EEE25F4AE1B88B11500 /* PowerKitsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1869B86F39827D63308BF49E /* PowerKitsTests.swift */; };
+		3C953EBAABA83B903C7C8C9D /* ImportedDataset.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E83639A07C6BAE52D6094C /* ImportedDataset.swift */; };
+		6250CD0C907B579A26CA5D69 /* SQLiteDB.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCCFD1992DA5E2933ED49080 /* SQLiteDB.swift */; };
+		632E69E74EDE75B782178F90 /* sysdiagnose_fixture.tar.gz in Resources */ = {isa = PBXBuildFile; fileRef = FE2084D84C7AB76179FB9E17 /* sysdiagnose_fixture.tar.gz */; };
+		6DC03B85364F1D0309E71FCA /* SysdiagnoseArchive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85A172F9E5EF8E854663490C /* SysdiagnoseArchive.swift */; };
+		79A37B374AE42142B26190F6 /* PowerLogParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1724B7422588B1CC4B1AB48A /* PowerLogParser.swift */; };
+		A2B6C1E450073CC04FE3B994 /* EnergyQuery.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3A9B77B6A0E90D8472CE4E5 /* EnergyQuery.swift */; };
+		B3620EAA7B4BDF9247BE4011 /* DeviceCollector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A95BA36EB62E64F6B89EE07D /* DeviceCollector.swift */; };
+		B6CDC4E049ED11EA0B913831 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0624004C4181012F3745697 /* DashboardView.swift */; };
+		B82EBDE90EFBA0BE7A6C2787 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0E7998FB1243BD615C947140 /* Assets.xcassets */; };
+		E9665189A9C89520C463A480 /* AppNames.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F6A4FFAC25F90466838BCD7 /* AppNames.swift */; };
+		F39EE0954010E7FFCA1E3468 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7338C766EEC13EE83426E604 /* Library.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		33B5F6A0BC5DCF9810FC7481 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C5E86755F25C40BE4EF46514 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BEA1D3B724E2D55CAAEED5BC;
+			remoteInfo = PowerKits;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0487F62498A4BC40AF0F3753 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		0E7998FB1243BD615C947140 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		1724B7422588B1CC4B1AB48A /* PowerLogParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerLogParser.swift; sourceTree = "<group>"; };
+		1869B86F39827D63308BF49E /* PowerKitsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerKitsTests.swift; sourceTree = "<group>"; };
+		32199548B31C8DF5CF414122 /* powerlog_fixture.PLSQL */ = {isa = PBXFileReference; path = powerlog_fixture.PLSQL; sourceTree = "<group>"; };
+		4F82595CE4EC5B732971E3B5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		591A7D3524578AF2F335D31C /* PowerKitsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerKitsApp.swift; sourceTree = "<group>"; };
+		6A2A026782F5B7BC622D96FA /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		71219A777A63C872AA483D7D /* SysdiagnoseImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SysdiagnoseImporter.swift; sourceTree = "<group>"; };
+		7338C766EEC13EE83426E604 /* Library.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
+		7F6A4FFAC25F90466838BCD7 /* AppNames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNames.swift; sourceTree = "<group>"; };
+		85A172F9E5EF8E854663490C /* SysdiagnoseArchive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SysdiagnoseArchive.swift; sourceTree = "<group>"; };
+		A95BA36EB62E64F6B89EE07D /* DeviceCollector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceCollector.swift; sourceTree = "<group>"; };
+		B0624004C4181012F3745697 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		B20FB38B1461B337B4C2CF9B /* PowerKitsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PowerKitsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C3A9B77B6A0E90D8472CE4E5 /* EnergyQuery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnergyQuery.swift; sourceTree = "<group>"; };
+		CCCFD1992DA5E2933ED49080 /* SQLiteDB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SQLiteDB.swift; sourceTree = "<group>"; };
+		E7E83639A07C6BAE52D6094C /* ImportedDataset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportedDataset.swift; sourceTree = "<group>"; };
+		F24D9BF636455EA131C429D2 /* PowerKits.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PowerKits.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FE2084D84C7AB76179FB9E17 /* sysdiagnose_fixture.tar.gz */ = {isa = PBXFileReference; lastKnownFileType = archive.gzip; path = sysdiagnose_fixture.tar.gz; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1C2D1160E0439FA29A2B7DC3 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				6A2A026782F5B7BC622D96FA /* Signing.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		2861A762A4612814AF683094 /* PowerKitsTests */ = {
+			isa = PBXGroup;
+			children = (
+				1869B86F39827D63308BF49E /* PowerKitsTests.swift */,
+				E36395A41E439EAE67ECF2AE /* Fixtures */,
+			);
+			path = PowerKitsTests;
+			sourceTree = "<group>";
+		};
+		37A22F4E4ACCFBA4D158248E /* Import */ = {
+			isa = PBXGroup;
+			children = (
+				E7E83639A07C6BAE52D6094C /* ImportedDataset.swift */,
+				1724B7422588B1CC4B1AB48A /* PowerLogParser.swift */,
+				CCCFD1992DA5E2933ED49080 /* SQLiteDB.swift */,
+				85A172F9E5EF8E854663490C /* SysdiagnoseArchive.swift */,
+				71219A777A63C872AA483D7D /* SysdiagnoseImporter.swift */,
+			);
+			path = Import;
+			sourceTree = "<group>";
+		};
+		59A14EB75F0D7FD7D859C9E7 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				591A7D3524578AF2F335D31C /* PowerKitsApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		790A21E0EB029F3065E9255B /* PowerKits */ = {
+			isa = PBXGroup;
+			children = (
+				0E7998FB1243BD615C947140 /* Assets.xcassets */,
+				4F82595CE4EC5B732971E3B5 /* Info.plist */,
+				59A14EB75F0D7FD7D859C9E7 /* App */,
+				8FB88F42280DEB1BF3875205 /* Device */,
+				37A22F4E4ACCFBA4D158248E /* Import */,
+				E21DBEDB1D584CC536A1BF9F /* Model */,
+				AF73FD44375B9E62C469429F /* Views */,
+			);
+			path = PowerKits;
+			sourceTree = "<group>";
+		};
+		8FB88F42280DEB1BF3875205 /* Device */ = {
+			isa = PBXGroup;
+			children = (
+				A95BA36EB62E64F6B89EE07D /* DeviceCollector.swift */,
+			);
+			path = Device;
+			sourceTree = "<group>";
+		};
+		A5E54FE42F08B4D6F56FE384 = {
+			isa = PBXGroup;
+			children = (
+				1C2D1160E0439FA29A2B7DC3 /* Config */,
+				790A21E0EB029F3065E9255B /* PowerKits */,
+				2861A762A4612814AF683094 /* PowerKitsTests */,
+				FE6A1CBE0F5EDEC7AFE43B60 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AF73FD44375B9E62C469429F /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				0487F62498A4BC40AF0F3753 /* ContentView.swift */,
+				B0624004C4181012F3745697 /* DashboardView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		E21DBEDB1D584CC536A1BF9F /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				7F6A4FFAC25F90466838BCD7 /* AppNames.swift */,
+				C3A9B77B6A0E90D8472CE4E5 /* EnergyQuery.swift */,
+				7338C766EEC13EE83426E604 /* Library.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		E36395A41E439EAE67ECF2AE /* Fixtures */ = {
+			isa = PBXGroup;
+			children = (
+				32199548B31C8DF5CF414122 /* powerlog_fixture.PLSQL */,
+				FE2084D84C7AB76179FB9E17 /* sysdiagnose_fixture.tar.gz */,
+			);
+			path = Fixtures;
+			sourceTree = "<group>";
+		};
+		FE6A1CBE0F5EDEC7AFE43B60 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F24D9BF636455EA131C429D2 /* PowerKits.app */,
+				B20FB38B1461B337B4C2CF9B /* PowerKitsTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		BEA1D3B724E2D55CAAEED5BC /* PowerKits */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A86441CE7EFCE31D6AEF034B /* Build configuration list for PBXNativeTarget "PowerKits" */;
+			buildPhases = (
+				94F33F470DFC55825383E353 /* Sources */,
+				948CF2C2CCB0983079FB3422 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PowerKits;
+			packageProductDependencies = (
+			);
+			productName = PowerKits;
+			productReference = F24D9BF636455EA131C429D2 /* PowerKits.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E9F215145A442FB4F089E7E3 /* PowerKitsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 86669D14B73FAEEC770DEF14 /* Build configuration list for PBXNativeTarget "PowerKitsTests" */;
+			buildPhases = (
+				6B8327F4045F7A34CC1CC349 /* Sources */,
+				27A6C6BE23A3EC3CFC093738 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				905E06188DE93212AE961FCE /* PBXTargetDependency */,
+			);
+			name = PowerKitsTests;
+			packageProductDependencies = (
+			);
+			productName = PowerKitsTests;
+			productReference = B20FB38B1461B337B4C2CF9B /* PowerKitsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C5E86755F25C40BE4EF46514 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					BEA1D3B724E2D55CAAEED5BC = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					E9F215145A442FB4F089E7E3 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = B5078E557BABFB4BDD09C194 /* Build configuration list for PBXProject "PowerKits" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A5E54FE42F08B4D6F56FE384;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = FE6A1CBE0F5EDEC7AFE43B60 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BEA1D3B724E2D55CAAEED5BC /* PowerKits */,
+				E9F215145A442FB4F089E7E3 /* PowerKitsTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		27A6C6BE23A3EC3CFC093738 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				36520E8E2EA4715D5BB655F5 /* powerlog_fixture.PLSQL in Resources */,
+				632E69E74EDE75B782178F90 /* sysdiagnose_fixture.tar.gz in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		948CF2C2CCB0983079FB3422 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B82EBDE90EFBA0BE7A6C2787 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6B8327F4045F7A34CC1CC349 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3B777EEE25F4AE1B88B11500 /* PowerKitsTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		94F33F470DFC55825383E353 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E9665189A9C89520C463A480 /* AppNames.swift in Sources */,
+				339599161EB4D815545AC1FB /* ContentView.swift in Sources */,
+				B6CDC4E049ED11EA0B913831 /* DashboardView.swift in Sources */,
+				B3620EAA7B4BDF9247BE4011 /* DeviceCollector.swift in Sources */,
+				A2B6C1E450073CC04FE3B994 /* EnergyQuery.swift in Sources */,
+				3C953EBAABA83B903C7C8C9D /* ImportedDataset.swift in Sources */,
+				F39EE0954010E7FFCA1E3468 /* Library.swift in Sources */,
+				131855C1F9AFD4E97303AAC3 /* PowerKitsApp.swift in Sources */,
+				79A37B374AE42142B26190F6 /* PowerLogParser.swift in Sources */,
+				6250CD0C907B579A26CA5D69 /* SQLiteDB.swift in Sources */,
+				6DC03B85364F1D0309E71FCA /* SysdiagnoseArchive.swift in Sources */,
+				02447D46C11D06C53BCC70EF /* SysdiagnoseImporter.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		905E06188DE93212AE961FCE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BEA1D3B724E2D55CAAEED5BC /* PowerKits */;
+			targetProxy = 33B5F6A0BC5DCF9810FC7481 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		77488263F3B1DA0E7B63E867 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6A2A026782F5B7BC622D96FA /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 2.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		8008663D8D9CA3E5A3A7FD63 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6A2A026782F5B7BC622D96FA /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 2.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		865CA41F58D9FBAE9BF7D8ED /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.powerkits.PowerKitsTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PowerKits.app/Contents/MacOS/PowerKits";
+			};
+			name = Debug;
+		};
+		A20EF40B15532FCA77A3FACF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = PowerKits/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.powerkits.mac;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		D022039068885C464EB2FEB1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = PowerKits/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.powerkits.mac;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		FAAF664E74AC33D4445CF5F3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.powerkits.PowerKitsTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PowerKits.app/Contents/MacOS/PowerKits";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		86669D14B73FAEEC770DEF14 /* Build configuration list for PBXNativeTarget "PowerKitsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				865CA41F58D9FBAE9BF7D8ED /* Debug */,
+				FAAF664E74AC33D4445CF5F3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A86441CE7EFCE31D6AEF034B /* Build configuration list for PBXNativeTarget "PowerKits" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A20EF40B15532FCA77A3FACF /* Debug */,
+				D022039068885C464EB2FEB1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B5078E557BABFB4BDD09C194 /* Build configuration list for PBXProject "PowerKits" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8008663D8D9CA3E5A3A7FD63 /* Debug */,
+				77488263F3B1DA0E7B63E867 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C5E86755F25C40BE4EF46514 /* Project object */;
+}

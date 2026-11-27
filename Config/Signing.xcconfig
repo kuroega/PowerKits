@@ -1,0 +1,9 @@
+// Default: ad-hoc "Sign to Run Locally", so anyone can build without an Apple team.
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+
+// Optional, untracked: put your own team in Config/Local.xcconfig, e.g.
+//   DEVELOPMENT_TEAM = ABCDE12345
+//   CODE_SIGN_IDENTITY = Apple Development
+#include? "Local.xcconfig"

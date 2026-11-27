@@ -1,0 +1,69 @@
+# PowerKits ⚡️
+
+A small native macOS app (SwiftUI + Swift Charts) that shows your **iPhone's per-app battery energy**, read from the power log iOS keeps inside a sysdiagnose.
+
+## Features
+
+- **Collect from iPhone**: pick your paired iPhone in the toolbar and click Collect. The Mac asks it for a sysdiagnose over Wi‑Fi or USB (Xcode's `devicectl`), reads the power log, and deletes the archive.
+- **Import a file**: drop a `sysdiagnose_….tar.gz` (or an extracted `.PLSQL`) on the window or the Dock icon, use Open With ▸ PowerKits in Finder, or File ▸ Import (⌘O).
+- **Growing history**: iOS keeps about two weeks of hourly data. Each collection is merged into the saved history (newer data wins where they overlap), so collecting every week or so builds an unbroken timeline.
+- **Dashboard**: total energy, average power, screen-on time and top app for the last 24 hours / 7 / 30 days / all; a stacked chart (hourly or daily) of the top apps; a sortable table with each app's share, on-screen vs background energy and screen time. Click a row to chart that app alone.
+
+## Collecting from the iPhone
+
+Requirements: Xcode installed (for `devicectl`), and the iPhone paired with this Mac (it shows in Xcode ▸ Devices), unlocked and on the same Wi‑Fi or plugged in.
+
+Before collecting, `devicectl` shows Apple's diagnostics privacy notice and then asks for your Mac login password on its terminal. PowerKits shows the notice in a sheet with a password field; when you click **Agree and Collect**, it runs `devicectl` under a pseudo-terminal and types your password only when the `Password:` prompt appears. The password is never saved or logged, and a rejected password stops the run instead of retrying. Collection takes about 5–10 minutes; the status bar's Details button shows `devicectl`'s output.
+
+You can still take a sysdiagnose on the phone instead (press both volume buttons and the side button briefly, wait ~10 minutes, then Settings ▸ Privacy & Security ▸ Analytics & Improvements ▸ View Analytics Logs) and AirDrop it to the Mac.
+
+## How the power log is read
+
+The importer streams the archive (hundreds of MB), extracts only `logs/powerlogs/*.PLSQL`, and reads (verified on iOS 27):
+
+| Table | Used for |
+| --- | --- |
+| `PLAccountingOperator_Aggregate_RootNodeEnergy` | Per-app energy per hardware component, **µWh, hourly**; the timestamp marks the end of the hour. Overlapping daily rows are skipped. |
+| `PLAccountingOperator_EventNone_Nodes` | Node ID → bundle ID / process name |
+| `PLAppTimeService_Aggregate_AppRunTime` | On-screen vs background seconds per app, used to split on-screen/background energy (display energy counts as on-screen only while the app was on screen) |
+| `PLStorageOperator_EventForward_TimeOffset` | Offset from the power log's clock to Unix time |
+
+Units were checked against the battery gauge: hourly energy ÷ 1000 matches the measured discharge within ~2%. Consumers under 0.1% of total energy are grouped as "Other processes"; component energy with no owning process is shown as "Hardware (unattributed)". The parsed history is saved to `~/Library/Application Support/PowerKits/iphone-powerlog.json`; Delete History in the toolbar removes it.
+
+## Project layout
+
+```
+PowerKits/
+  App/       App entry, menu commands, Finder "Open With" handling
+  Device/    devicectl wrapper: list paired devices, collect a sysdiagnose
+  Import/    Streaming tar/gzip reader, read-only SQLite, power-log parser, saved dataset + merging
+  Model/     App state (Library), aggregations (EnergyQuery), friendly app names
+  Views/     Window, toolbar, consent sheet, dashboard, chart, table
+PowerKitsTests/  Parser, archive, merge, query and device-list tests with synthetic fixtures
+```
+
+## Build & run
+
+```bash
+xcodegen generate
+open PowerKits.xcodeproj
+```
+
+Or from the command line:
+
+```bash
+xcodebuild -project PowerKits.xcodeproj -scheme PowerKits -destination 'platform=macOS' test
+```
+
+The app isn't sandboxed, because it runs `xcrun devicectl`. It targets macOS 15 or later.
+
+By default the app is signed ad hoc ("Sign to Run Locally"), so no Apple developer account is needed. To sign with your own team, create `Config/Local.xcconfig` (it's git-ignored):
+
+```
+DEVELOPMENT_TEAM = ABCDE12345
+CODE_SIGN_IDENTITY = Apple Development
+```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
