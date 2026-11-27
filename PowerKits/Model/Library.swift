@@ -29,8 +29,18 @@ final class Library {
     private var collectTask: Task<Void, Never>?
 
     init(storeURL: URL = ImportedDataset.defaultURL) {
-        self.storeURL = storeURL
-        dataset = ImportedDataset.load(from: storeURL)
+        self.storeURL = Self.sampleDataURL ?? storeURL
+        dataset = ImportedDataset.load(from: self.storeURL)
+    }
+
+    /// Debug builds only: `-sampleData <path.json>` shows a saved dataset with a placeholder
+    /// device instead of your own, for screenshots.
+    private static var sampleDataURL: URL? {
+        #if DEBUG
+        UserDefaults.standard.string(forKey: "sampleData").map { URL(fileURLWithPath: $0) }
+        #else
+        nil
+        #endif
     }
 
     var selectedDevice: PairedDevice? { devices.first { $0.id == selectedDeviceID } }
@@ -38,6 +48,11 @@ final class Library {
     // MARK: Devices
 
     func refreshDevices() async {
+        if Self.sampleDataURL != nil {
+            devices = [PairedDevice(id: "sample", name: "iPhone", model: "iPhone", osVersion: "", connected: true, overWiFi: true)]
+            selectedDeviceID = "sample"
+            return
+        }
         do {
             devices = try await DeviceCollector.listDevices()
             if selectedDevice == nil { selectedDeviceID = devices.first(where: \.connected)?.id ?? devices.first?.id }

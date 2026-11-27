@@ -2,6 +2,10 @@
 
 A small native macOS app (SwiftUI + Swift Charts) that shows your **iPhone's per-app battery energy**, read from the power log iOS keeps inside a sysdiagnose.
 
+![PowerKits showing a week of per-app iPhone energy: summary stats, a stacked daily chart and an app table](docs/screenshot.png)
+
+<sub>Screenshot uses sample data.</sub>
+
 ## Features
 
 - **Collect from iPhone**: pick your paired iPhone in the toolbar and click Collect. The Mac asks it for a sysdiagnose over Wi‑Fi or USB (Xcode's `devicectl`), reads the power log, and deletes the archive.
